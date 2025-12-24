@@ -5,7 +5,7 @@ import requests
 from bs4 import BeautifulSoup
 import json
 import re
-from datetime import datetime
+from datetime import datetime, time
 
 BASE_URL = "https://ticket.fany.lol/search/event_more"
 
@@ -55,7 +55,7 @@ def scrape(name):
                 "event_id": p.get("event_id"),
                 "name": p.get("name"),
                 "date": clean_date(p.get("performance_date")),
-                "start_time": p.get("start_time"),
+                "start_time": start_time(p.get("start_time")),
                 "venue": p.get("venue_name"),
                 "fcfs_sales_start_datetime": fcfs_dt.isoformat() if fcfs_dt else None,
                 "fcfs_sales_url": fcfs_url,
@@ -116,6 +116,18 @@ def clean_date(s: str | None) -> str | None:
     s = re.sub(r"<[^>]*>", "", s)
     return s.strip()
 
+def start_time(s: str | None) -> str | None:
+    if not s:
+        return None
+    try:
+        hours = int(s[0:2])
+        minutes = int(s[2:4])
+
+        return f"{hours:02d}:{minutes:02d}"
+
+    except ValueError:
+        return None
+
 
 if __name__ == '__main__':
-    print((scrape('やさしいズ')[:10]))
+    print(scrape('やさしいズ')[:10])

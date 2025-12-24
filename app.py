@@ -1,24 +1,21 @@
-from flask import Flask, jsonify, request, render_template
+from flask import Flask, render_template, request, jsonify
 from scraper import scrape
 
 app = Flask(__name__)
 
-@app.route("/")
-def home():
+@app.route('/')
+def index():
     return render_template("index.html")
 
-@app.route("/api/search")
+@app.route('/api/search')
 def api_search():
-    name = request.args.get("name", "").strip()
-    if not name:
-        return jsonify({"error": "missing ?name="}), 400
+    query = request.args.get('q', '')
+    if not query:
+        return jsonify([])
 
-    data = scrape(name)
-    return jsonify({
-        "query": name,
-        "count": len(data),
-        "results": data
-    })
+    # Use your existing scraper
+    results = scrape(query)
+    return jsonify(results)
 
-if __name__ == "__main__":
-    app.run(debug=True, use_reloader = False)
+if __name__ == '__main__':
+    app.run(debug=True)

@@ -3,17 +3,56 @@
 <head>
   <meta charset="utf-8">
   <title>FANY Ticket Search</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-  <h1>FANY Ticket Search</h1>
+  <div class="container">
+    <div class="search-section">
+      <h1>FANY Ticket Search</h1>
 
-  <input id="q" placeholder="芸人名 (例: やさしいズ)">
-  <button onclick="search()">Search</button>
+      <div class="search-bar">
+        <input id="q" placeholder="芸人名 (例: やさしいズ)">
+        <button onclick="search()">Search</button>
+      </div>
 
-  <p id="status"></p>
-  <div id="results"></div>
+      <p id="status"></p>
 
-  <script src="{{ url_for('static', filename='main.js') }}"></script>
+      <div class="view-toggle">
+        <button class="toggle-btn active" onclick="setView('calendar')">Calendar View</button>
+        <button class="toggle-btn" onclick="setView('list')">List View</button>
+      </div>
+    </div>
+
+    <div class="calendar-header" id="calendarHeader">
+      <div class="calendar-title" id="monthYear"></div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="changeMonth(-1)">← 先月</button>
+        <button class="nav-btn" onclick="changeMonth(0)">今日</button>
+        <button class="nav-btn" onclick="changeMonth(1)">来月 →</button>
+      </div>
+    </div>
+
+    <div class="calendar-grid" id="calendarView">
+      <div class="weekdays">
+        <div class="weekday">Sun</div>
+        <div class="weekday">Mon</div>
+        <div class="weekday">Tue</div>
+        <div class="weekday">Wed</div>
+        <div class="weekday">Thu</div>
+        <div class="weekday">Fri</div>
+        <div class="weekday">Sat</div>
+      </div>
+      <div class="days" id="calendarDays"></div>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <div class="modal" id="eventModal">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+    <script src="/static/main.js"></script>
 </body>
 </html>
