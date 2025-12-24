@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FANY Ticket Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>FANY Ticket Search</h1>
+
+  <input id="q" placeholder="芸人名 (例: やさしいズ)">
+  <button onclick="search()">Search</button>
+
+  <p id="status"></p>
+  <div id="results"></div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
