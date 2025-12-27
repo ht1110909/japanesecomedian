@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>FANY Ticket Search</title>
+  <link rel="icon" type="image/x-icon" href="/static/tv_haishin_owarai_man.png">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 
@@ -13,7 +14,7 @@
 
       <div class="search-bar">
         <input id="q" placeholder="芸人名 (例: やさしいズ)">
-        <button onclick="search()">Search</button>
+        <button onclick="search()">検索</button>
       </div>
 
       <p id="status"></p>
@@ -22,13 +23,38 @@
         <button class="toggle-btn active" onclick="setView('calendar')">Calendar View</button>
         <button class="toggle-btn" onclick="setView('list')">List View</button>
       </div>
+
+       <div class="prefecture-filter">
+            <label class="filter-label">都道府県:</label>
+            <div class="prefecture-checkboxes">
+                <label class="checkbox-label">
+                    <input type="checkbox" value="13" onchange="filterByPrefecture()"> 東京都
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="27" onchange="filterByPrefecture()"> 大阪府
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="40" onchange="filterByPrefecture()"> 福岡県
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="11" onchange="filterByPrefecture()"> 埼玉県(大宮)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="22" onchange="filterByPrefecture()"> 静岡県(沼津)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="12" onchange="filterByPrefecture()"> 千葉県(幕張)
+                </label>
+            </div>
+        </div>
+        </div>
     </div>
 
     <div class="calendar-header" id="calendarHeader">
       <div class="calendar-title" id="monthYear"></div>
       <div class="nav-buttons">
         <button class="nav-btn" onclick="changeMonth(-1)">← 先月</button>
-        <button class="nav-btn" onclick="changeMonth(0)">今日</button>
+        <button class="nav-btn" onclick="changeMonth(0)">今月</button>
         <button class="nav-btn" onclick="changeMonth(1)">来月 →</button>
       </div>
     </div>

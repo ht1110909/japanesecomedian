@@ -50,6 +50,8 @@ def scrape(name):
             fcfs_status = fcfs_sale["status"] if fcfs_sale else None
             reserve_status = reserve_sale["status"] if reserve_sale else None
 
+            prefecture = fcfs_sale["prefecture"] if fcfs_sale else None
+
             results.append({
                 "id": p.get("id"),
                 "event_id": p.get("event_id"),
@@ -63,6 +65,8 @@ def scrape(name):
                 "reserve_sales_start_datetime": reserve_dt.isoformat() if reserve_dt else None,
                 "reserve_sales_url": reserve_url,
                 "reserve_sales_status": reserve_status,
+                "prefecture_id": prefecture,
+
             })
 
         if load_count < step:
@@ -82,8 +86,8 @@ def get_general_sale_start(performance, type):
                     "normalized_dt":normalize_dt(sale.get("sales_start_datetime")),
                     "url": sale.get("destination_url"),
                     "status": sale.get("display_sales_status"),
+                    "prefecture": sale.get("prefecture_code"),
                     }
-        #todo: add to check if you can get ticket right now in any way
 
     return None
 

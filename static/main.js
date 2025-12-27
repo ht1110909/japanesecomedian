@@ -1,10 +1,10 @@
-
     let events = [];
+    let allEvents = []; // Store all events
     let currentDate = new Date();
     let currentView = 'calendar';
 
-    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'];
+    const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月',
+      '7月', '8月', '9月', '10月', '11月', '12月'];
 
     function search() {
       const q = document.getElementById('q').value.trim();
@@ -12,11 +12,12 @@
 
       document.getElementById('status').textContent = 'Searching...';
 
-      fetch('api/search?q=' + encodeURIComponent(q))
+      fetch('/api/search?q=' + encodeURIComponent(q))
         .then(r => r.json())
         .then(data => {
-          events = data;
-          document.getElementById('status').textContent = `Found ${data.length} events`;
+          allEvents = data;
+          filterByPrefecture();
+          document.getElementById('status').textContent = `Found ${events.length} events`;
 
           if (currentView === 'calendar') {
             showCalendar();
@@ -101,7 +102,7 @@
       const month = currentDate.getMonth();
 
       document.getElementById('monthYear').textContent =
-        `${monthNames[month]} ${year}`;
+        `${year}年 ${monthNames[month]}`;
 
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -207,15 +208,15 @@
 
       if (event.fcfs_sales_start_datetime || event.reserve_sales_start_datetime) {
         html += `<div class="ticket-section">`;
-        html += `<div style="font-weight: 600; margin-bottom: 12px; color: #1f2937;">🎫 チケット</div>`;
+        html += `<div style="font-weight: 600; margin-bottom: 12px; color: #1f2937;">🎫 Ticket Sales</div>`;
 
         if (event.fcfs_sales_start_datetime) {
           html += `
             <div class="ticket-type">
-              <div class="ticket-title">一般発売 (FCFS)</div>
-              <div class="ticket-info">開始日時: ${formatDateTime(event.fcfs_sales_start_datetime)}</div>
-              ${event.fcfs_sales_status ? `<div class="ticket-info">${event.fcfs_sales_status}</div>` : ''}
-              ${event.fcfs_sales_url ? `<a href="${event.fcfs_sales_url}" target="_blank" class="ticket-link">Purchase Tickets →</a>` : ''}
+              <div class="ticket-title">一般発売</div>
+              <div class="ticket-info">Sales Start: ${formatDateTime(event.fcfs_sales_start_datetime)}</div>
+              ${event.fcfs_sales_status ? `<div class="ticket-info">Status: ${event.fcfs_sales_status}</div>` : ''}
+              ${event.fcfs_sales_url ? `<a href="${event.fcfs_sales_url}" target="_blank" class="ticket-link">一般発売 →</a>` : ''}
             </div>
           `;
         }
@@ -223,10 +224,10 @@
         if (event.reserve_sales_start_datetime) {
           html += `
             <div class="ticket-type">
-              <div class="ticket-title">FANY ID 一般先行</div>
-              <div class="ticket-info">開始日時: ${formatDateTime(event.reserve_sales_start_datetime)}</div>
-              ${event.reserve_sales_status ? `<div class="ticket-info">${event.reserve_sales_status}</div>` : ''}
-              ${event.reserve_sales_url ? `<a href="${event.reserve_sales_url}" target="_blank" class="ticket-link">Enter Lottery →</a>` : ''}
+              <div class="ticket-title">FANY ID 抽選先行</div>
+              <div class="ticket-info">Sales Start: ${formatDateTime(event.reserve_sales_start_datetime)}</div>
+              ${event.reserve_sales_status ? `<div class="ticket-info">Status: ${event.reserve_sales_status}</div>` : ''}
+              ${event.reserve_sales_url ? `<a href="${event.reserve_sales_url}" target="_blank" class="ticket-link">抽選先行 →</a>` : ''}
             </div>
           `;
         }
@@ -292,6 +293,29 @@
         currentDate.setMonth(currentDate.getMonth() + delta);
       }
       renderCalendar();
+    }
+
+    function filterByPrefecture() {
+        const checkboxes = document.querySelectorAll('.prefecture-checkboxes input[type="checkbox"]:checked');
+        const selectedPrefectures = Array.from(checkboxes).map(cb => cb.value); // ← Keep as STRING
+
+        if (selectedPrefectures.length === 0) {
+            events = allEvents;
+        } else {
+            events = allEvents.filter(event =>
+                selectedPrefectures.includes(String(event.prefecture_id)) // ← Convert to string for comparison
+            );
+        }
+        if (allEvents.length > 0) {
+            document.getElementById('status').textContent =
+            `Showing ${events.length} of ${allEvents.length} events`;
+
+            if (currentView === 'calendar') {
+            renderCalendar();
+            } else {
+            renderList();
+            }
+        }
     }
 
     document.getElementById('eventModal').addEventListener('click', (e) => {
